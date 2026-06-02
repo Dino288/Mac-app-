@@ -1,0 +1,19 @@
+#!/bin/zsh
+APP_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+cd "$APP_DIR"
+LOG_FILE="$APP_DIR/flowmath-launch.log"
+
+for PYTHON in \
+  "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3" \
+  "/Library/Frameworks/Python.framework/Versions/Current/bin/python3" \
+  "/opt/homebrew/bin/python3" \
+  "/usr/local/bin/python3" \
+  "/usr/bin/python3"
+do
+  if [ -x "$PYTHON" ]; then
+    exec "$PYTHON" "$APP_DIR/flow_math_app.py" > "$LOG_FILE" 2>&1
+  fi
+done
+
+echo "Could not find python3. Install Python 3, then reopen FlowMath." > "$LOG_FILE"
+exit 1
