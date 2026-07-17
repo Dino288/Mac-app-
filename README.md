@@ -1,13 +1,23 @@
 # FlowMath
 
-A small Mac desktop app for building branching flow charts with optional math.
+A small desktop app for building branching flow charts with optional math.
 
 ## Run
+
+### Mac
 
 Double-click `FlowMath Launcher.app`, double-click `run.command`, or run:
 
 ```sh
 python3 flow_math_app.py
+```
+
+### Windows
+
+Double-click `run-windows.bat`, or run:
+
+```bat
+py -3 flow_math_app.py
 ```
 
 ## Use

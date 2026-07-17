@@ -159,6 +159,8 @@ class FlowMathApp(tk.Tk):
         self.bind("<BackSpace>", lambda _: self._delete_selected())
         self.bind("<Command-s>", lambda _: self._save_chart())
         self.bind("<Command-o>", lambda _: self._open_chart())
+        self.bind("<Control-s>", lambda _: self._save_chart())
+        self.bind("<Control-o>", lambda _: self._open_chart())
 
     def _build_side_panel(self, parent: ttk.Frame):
         ttk.Label(parent, text="Selected node", style="Title.TLabel").pack(anchor="w")
